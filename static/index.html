@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniRec - AI Recommendation System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="description" content="Personalized recommendations for Movies and Music based on AI analysis of your taste.">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="logo">UniRec</div>
+            <button id="eda-btn" class="btn-text" style="color:white; margin-left: auto; margin-right: 20px;">Data Analytics</button>
+            <div id="stats-badge" class="hidden" style="font-size: 0.85rem; background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                RMSE: <span id="rmse-val" style="color: var(--primary); font-weight: bold;">--</span> | Hybrid <span id="hybrid-status">--</span>
+            </div>
+            <div class="user-controls">
+                <span id="welcome-message"></span>
+                <button id="logout-btn" class="hidden btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Auth Section -->
+            <section id="auth-section" class="glass-panel active fade-in">
+                <h2>Welcome to UniRec</h2>
+                <p>Discover movies and artists curated just for you.</p>
+                <div class="auth-form">
+                    <input type="text" id="username" placeholder="Enter Username" />
+                    <div class="auth-buttons">
+                        <button id="login-btn" class="btn-primary">Login</button>
+                        <button id="register-btn" class="btn-secondary">Create Account</button>
+                    </div>
+                </div>
+                <div id="auth-error" class="error-msg hidden"></div>
+            </section>
+
+            <!-- Domain Selection Section -->
+            <section id="domain-section" class="hidden fade-in">
+                <h2>Choose Your Interest</h2>
+                <div class="domain-cards">
+                    <div class="card domain-card" data-domain="movies">
+                        <div class="card-icon">🎬</div>
+                        <h3>Movies</h3>
+                        <p>Rate your favorites and get personalized movie recommendations</p>
+                    </div>
+                    <div class="card domain-card" data-domain="music">
+                        <div class="card-icon">🎵</div>
+                        <h3>Music</h3>
+                        <p>Discover new artists based on your taste</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rating Section -->
+            <section id="rating-section" class="hidden fade-in">
+                <div class="section-header">
+                    <h2>Rate to Initialize</h2>
+                    <span id="ratings-count">0 / 5</span>
+                </div>
+                <p>Please rate some items to help us understand your taste.</p>
+                
+                <div id="items-grid" class="items-grid">
+                    <!-- Items will be injected here -->
+                </div>
+                <div class="actions center">
+                    <button id="get-recs-btn" class="btn-primary" disabled>Get Recommendations</button>
+                    <button id="load-more-btn" class="btn-secondary">More Items</button>
+                    <button id="back-domain-btn" class="btn-text">Change Domain</button>
+                </div>
+            </section>
+
+            <!-- EDA Section -->
+            <section id="eda-section" class="hidden fade-in">
+                <h2>Exploratory Data Analysis (EDA)</h2>
+                <p>Global statistics from the dataset.</p>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px;">
+                    <div class="glass-panel" style="width: 400px;">
+                        <canvas id="ratingsChart"></canvas>
+                    </div>
+                    <div class="glass-panel" style="width: 400px;">
+                        <canvas id="genresChart"></canvas>
+                    </div>
+                    <div class="glass-panel" style="width: 400px;">
+                        <canvas id="decadesChart"></canvas>
+                    </div>
+                    <div class="glass-panel" style="width: 400px;">
+                        <canvas id="topMoviesChart"></canvas>
+                    </div>
+                </div>
+                <div class="actions center" style="margin-top:20px;">
+                    <button id="close-eda-btn" class="btn-primary">Back to App</button>
+                </div>
+            </section>
+
+            <!-- Recommendations Section -->
+            <section id="recommendations-section" class="hidden fade-in">
+                <h2>Your Top Picks</h2>
+                <p>Based on your unique taste profile, here are 10 recommendations.</p>
+                <div id="recs-grid" class="items-grid">
+                    <!-- Recs will be injected here -->
+                </div>
+                <div class="actions center rec-actions">
+                    <p>Want better recommendations?</p>
+                    <button id="rate-more-btn" class="btn-primary">Rate More Items</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="/static/script.js?v=2"></script>
+</body>
+</html>
